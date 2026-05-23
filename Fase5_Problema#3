@@ -1,0 +1,31 @@
+# Nombre del estudiante: Ronald Alexander Caceres Moncada
+# Grupo: 213022_358
+# Programa: Ingenieria de Telecomunicaciones
+# Código fuente: autoría propia
+
+inventario = [
+    ["A001", "Teclado", 5, 10],
+    ["A002", "Mouse", 15, 10],
+    ["A003", "Monitor", 3, 8],
+    ["A004", "CPU", 7, 7],
+    ["A005", "Impresora", 2, 5]
+]
+
+# Función para calcular pedido
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+print("LISTA DE PEDIDOS")
+
+for articulo in inventario:
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = calcular_pedido(stock_actual, stock_minimo)
+
+    print("Artículo:", nombre)
+    print("Cantidad a pedir:", cantidad)
+    print("------------------")
